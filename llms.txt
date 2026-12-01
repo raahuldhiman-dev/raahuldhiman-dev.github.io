@@ -21,7 +21,7 @@ Target roles: AI Engineer, ML Engineer, Full Stack Developer, Backend Developer.
 - [Laravel Chat App](https://raahuldhiman-dev.github.io/case-studies/laravel-chat-app.html)
 - [Polite Resume](https://raahuldhiman-dev.github.io/case-studies/polite-resume.html)
 - [RAG Chatbot](https://raahuldhiman-dev.github.io/case-studies/rag-chatbot.html)
-- [Sentiment Analysis (Gemini)](https://raahuldhiman-dev.github.io/case-studies/sentiment-analysis.html)
+- [Sentiment Analysis (Gemini + Groq)](https://raahuldhiman-dev.github.io/case-studies/sentiment-analysis.html)
 - [Stock Price Predictor (LSTM)](https://raahuldhiman-dev.github.io/case-studies/stock-price-predictor.html)
 
 ## Resumes (ATS-friendly PDF)
