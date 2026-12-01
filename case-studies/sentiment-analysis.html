@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sentiment Analysis with Gemini: Case Study | Rahul Dhiman</title>
-<meta name="description" content="SentimentAI: a client-side React app that analyzes text, conversations and chat screenshots with Google Gemini, with six-emotion scoring and local history. Built by Rahul Dhiman.">
+<title>Sentiment Analysis with Gemini and Groq: Case Study | Rahul Dhiman</title>
+<meta name="description" content="SentimentAI: a client-side React app that analyzes text, conversations and chat screenshots with Google Gemini or Groq, with six-emotion scoring and local history. Built by Rahul Dhiman.">
 <link rel="canonical" href="https://raahuldhiman-dev.github.io/case-studies/sentiment-analysis.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Sentiment Analysis with Gemini: Case Study | Rahul Dhiman">
-<meta property="og:description" content="SentimentAI: a client-side React app that analyzes text, conversations and chat screenshots with Google Gemini, with six-emotion scoring and local history. Built by Rahul Dhiman.">
+<meta property="og:title" content="Sentiment Analysis with Gemini and Groq: Case Study | Rahul Dhiman">
+<meta property="og:description" content="SentimentAI: a client-side React app that analyzes text, conversations and chat screenshots with Google Gemini or Groq, with six-emotion scoring and local history. Built by Rahul Dhiman.">
 <meta property="og:image" content="https://raahuldhiman-dev.github.io/assets/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -483,13 +483,14 @@
     <div class="hero-tag">Case Study &mdash; AI Web App</div>
   </div>
 
-  <h1>Sentiment Analysis<br><span class="grad-text">with Google Gemini</span></h1>
+  <h1>Sentiment Analysis<br><span class="grad-text">with Gemini and Groq</span></h1>
 
-  <p class="hero-sub">A React and Vite app that analyzes text, chat-style conversations and chat screenshots with Google Gemini. It returns overall sentiment, a six-emotion breakdown, keywords and per-participant summaries, and keeps your history locally in the browser.</p>
+  <p class="hero-sub">A React and Vite app that analyzes text, chat-style conversations and chat screenshots with Google Gemini, and falls back to Groq automatically if a request fails. It returns overall sentiment, a six-emotion breakdown, keywords and per-participant summaries, and keeps your history locally in the browser.</p>
 
   <div class="hero-meta">
     <span class="meta-chip"><span class="dot" style="background:#FF5C3A;"></span>React 18 / Vite</span>
     <span class="meta-chip"><span class="dot" style="background:#845EF7;"></span>Google Gemini</span>
+    <span class="meta-chip"><span class="dot" style="background:#F55036;"></span>Groq</span>
     <span class="meta-chip"><span class="dot" style="background:#00D9C0;"></span>IndexedDB</span>
     <span class="meta-chip"><span class="dot" style="background:#FFB800;"></span>Recharts</span>
     <span class="meta-chip"><span class="dot" style="background:#FF3D9A;"></span>CSS Modules</span>
@@ -547,7 +548,7 @@
 <div class="section">
   <div class="section-label">02 &mdash; Architecture</div>
   <h2>How It Fits Together</h2>
-  <p class="section-desc">Everything runs in the browser. The only external call is to the Gemini API.</p>
+  <p class="section-desc">Everything runs in the browser. The only external calls are to the Gemini API, or to Groq as the fallback.</p>
 
   <div class="arch-diagram">
     <div class="arch-layer">
@@ -573,6 +574,7 @@
       <span class="arch-layer-label">Model</span>
       <div class="arch-layer-nodes">
         <span class="arch-node node-purple">Google Gemini (Flash)</span>
+        <span class="arch-node node-purple">Groq</span>
       </div>
     </div>
     <div class="arch-arrow">&#8595; structured JSON response</div>
@@ -639,8 +641,8 @@
         </tr>
         <tr>
           <td>AI</td>
-          <td><span class="chip">Google Gemini</span></td>
-          <td>One model handles text and images, so screenshots need no separate OCR step.</td>
+          <td><span class="chip">Google Gemini</span> <span class="chip">Groq</span></td>
+          <td>Gemini handles text and images in one model, so screenshots need no separate OCR step. Groq is a second provider: if one fails or hits a rate limit, the app retries with the other.</td>
         </tr>
         <tr>
           <td>Persistence</td>
@@ -768,7 +770,7 @@
     <div class="metric">
       <span class="metric-val" style="background:var(--g3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">0</span>
       <span class="metric-label">Servers</span>
-      <span class="metric-desc">A fully client-side app: static hosting plus the Gemini API.</span>
+      <span class="metric-desc">A fully client-side app: static hosting plus the Gemini API, with Groq as a fallback.</span>
     </div>
     <div class="metric">
       <span class="metric-val" style="background:var(--g4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Local</span>
@@ -799,7 +801,7 @@
     <div class="card">
       <div class="card-icon" style="background:rgba(255,92,58,0.1);border-color:rgba(255,92,58,0.2);">&#128273;</div>
       <h3>API key handling</h3>
-      <p>The demo calls Gemini directly from the browser. For production use, the key should live behind a small serverless proxy with rate limiting, not in the client.</p>
+      <p>The demo calls Gemini or Groq directly from the browser. For production use, the key should live behind a small serverless proxy with rate limiting, not in the client.</p>
     </div>
     <div class="card">
       <div class="card-icon" style="background:rgba(132,94,247,0.1);border-color:rgba(132,94,247,0.2);">&#127919;</div>
