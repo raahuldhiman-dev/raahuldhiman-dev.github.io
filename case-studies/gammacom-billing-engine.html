@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gammacom Billing and Plans Engine — Case Study | Rahul Dhiman</title>
+<meta name="description" content="Plan, limits and billing engine for Gammacom, an AI-powered support platform for online casinos: per-plan limits and premium features, per-seat billing, negotiated plans, Stripe price creation with a review step, and automatic plan expiry. Built by Rahul Dhiman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:   #050508;
+    --bg2:  #08080F;
+    --bg3:  #0C0C18;
+    --card: rgba(255,255,255,0.02);
+    --card-hover: rgba(255,255,255,0.05);
+    --border:  rgba(255,255,255,0.06);
+    --border2: rgba(255,255,255,0.12);
+    --text:  #EDF2FF;
+    --muted: #7B8AA8;
+    --muted2:#3D4560;
+    --acc1:  #FF5C3A;
+    --acc2:  #845EF7;
+    --acc3:  #00D9C0;
+    --acc4:  #FFB800;
+    --acc5:  #FF3D9A;
+    --g1: linear-gradient(135deg,#FF5C3A,#FF3D9A);
+    --g2: linear-gradient(135deg,#845EF7,#00D9C0);
+    --g3: linear-gradient(135deg,#FFB800,#FF5C3A);
+    --g4: linear-gradient(135deg,#FF5C3A,#845EF7,#00D9C0);
+    --gtext: linear-gradient(135deg,#FF5C3A,#845EF7,#00D9C0,#FFB800);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  .grid-lines{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(132,94,247,0.04) 1px, transparent 1px),
+      linear-gradient(90deg,rgba(132,94,247,0.04) 1px, transparent 1px);
+    background-size:80px 80px;
+  }
+
+  .blob{
+    position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);
+  }
+  .blob-1{
+    width:500px;height:500px;top:-100px;left:-150px;
+    background:radial-gradient(circle,rgba(132,94,247,0.07) 0%,transparent 70%);
+  }
+  .blob-2{
+    width:400px;height:400px;bottom:10%;right:-80px;
+    background:radial-gradient(circle,rgba(0,217,192,0.05) 0%,transparent 70%);
+  }
+
+  ::-webkit-scrollbar{width:3px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--g1);border-radius:3px;}
+  ::selection{background:rgba(132,94,247,0.3);color:#fff;}
+
+  nav{
+    position:sticky;top:0;z-index:100;
+    padding:16px 24px;
+    background:rgba(5,5,8,0.7);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:960px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:var(--font-display);font-weight:700;font-size:17px;
+    text-decoration:none;color:var(--text);
+    display:flex;align-items:center;gap:10px;
+  }
+  .nav-logo-badge{
+    width:30px;height:30px;border-radius:8px;
+    background:var(--g1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;color:#fff;
+  }
+  .nav-links{display:flex;gap:4px;align-items:center;}
+  .nav-links a{
+    color:var(--muted);font-size:13px;font-weight:500;
+    text-decoration:none;padding:8px 16px;border-radius:8px;transition:all 0.2s;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--card);}
+  .btn-nav{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--g1);color:#fff;font-weight:600;font-size:13px;
+    padding:9px 20px;border-radius:10px;text-decoration:none;border:none;
+    transition:transform 0.2s,box-shadow 0.2s;
+  }
+  .btn-nav:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,92,58,0.3);}
+
+  .hero{
+    position:relative;z-index:1;
+    padding:80px 24px 60px;
+    max-width:960px;margin:0 auto;
+  }
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:11px;color:var(--acc3);
+    background:rgba(0,217,192,0.08);border:1px solid rgba(0,217,192,0.2);
+    padding:5px 14px;border-radius:999px;margin-bottom:24px;
+  }
+  .hero-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--acc3);animation:pulse 1.5s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  .hero h1{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;
+    margin-bottom:20px;
+  }
+  .grad-text{
+    background:var(--gtext);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-sub{
+    color:var(--muted);font-size:16px;line-height:1.75;
+    max-width:620px;margin-bottom:36px;
+  }
+  .hero-sub strong{color:var(--text);}
+
+  .hero-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;}
+  .meta-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    font-family:var(--font-mono);font-size:11px;
+    padding:6px 14px;border-radius:999px;border:1px solid var(--border2);
+    background:var(--card);color:var(--muted);
+  }
+  .meta-chip .dot{width:6px;height:6px;border-radius:50%;}
+
+  .hero-stats{display:flex;flex-wrap:wrap;gap:24px;}
+  .stat-box{
+    display:flex;flex-direction:column;gap:4px;
+    padding:16px 20px;border-radius:14px;
+    background:var(--card);border:1px solid var(--border);
+    min-width:120px;
+  }
+  .stat-num{font-family:var(--font-display);font-weight:700;font-size:1.6rem;line-height:1;}
+  .stat-label{font-size:11px;color:var(--muted);font-family:var(--font-mono);}
+
+  .section{
+    position:relative;z-index:1;
+    padding:70px 24px;
+    max-width:960px;margin:0 auto;
+  }
+  .section-divider{
+    max-width:960px;margin:0 auto;
+    height:1px;background:var(--border);
+  }
+  .section-label{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:11px;color:var(--acc2);
+    background:rgba(132,94,247,0.08);border:1px solid rgba(132,94,247,0.2);
+    padding:5px 14px;border-radius:999px;margin-bottom:16px;
+  }
+  .section h2{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15;
+    margin-bottom:12px;
+  }
+  .section-desc{
+    color:var(--muted);font-size:15px;max-width:580px;line-height:1.75;
+    margin-bottom:36px;
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    border-radius:16px;padding:24px;
+    transition:border-color 0.25s,background 0.25s,transform 0.25s;
+  }
+  .card:hover{
+    border-color:var(--border2);
+    background:var(--card-hover);
+    transform:translateY(-3px);
+  }
+  .card-icon{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;margin-bottom:14px;
+    background:var(--card);border:1px solid var(--border2);
+  }
+  .card h3{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    margin-bottom:8px;
+  }
+  .card p{color:var(--muted);font-size:13px;line-height:1.75;}
+
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media(max-width:720px){
+    .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+    .hero-stats{flex-direction:column;}
+    nav .nav-links{display:none;}
+  }
+  @media(min-width:480px) and (max-width:720px){
+    .grid-2{grid-template-columns:repeat(2,1fr);}
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+  }
+
+  .arch-diagram{
+    background:var(--bg2);border:1px solid var(--border);
+    border-radius:20px;padding:36px;
+    display:flex;flex-direction:column;gap:0;
+    position:relative;overflow:hidden;
+  }
+  .arch-diagram::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,rgba(132,94,247,0.06),transparent 60%);
+    pointer-events:none;
+  }
+  .arch-layer{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 20px;border-radius:12px;
+    border:1px solid var(--border);background:var(--card);
+    position:relative;z-index:1;
+  }
+  .arch-layer-label{
+    font-family:var(--font-mono);font-size:10px;color:var(--muted2);
+    min-width:80px;text-transform:uppercase;letter-spacing:0.08em;
+  }
+  .arch-layer-nodes{display:flex;flex-wrap:wrap;gap:8px;flex:1;}
+  .arch-node{
+    font-family:var(--font-mono);font-size:11px;
+    padding:5px 12px;border-radius:8px;
+    border:1px solid var(--border2);
+    white-space:nowrap;
+  }
+  .node-orange{background:rgba(255,92,58,0.1);color:#FF8A70;border-color:rgba(255,92,58,0.25);}
+  .node-purple{background:rgba(132,94,247,0.1);color:#A98BF7;border-color:rgba(132,94,247,0.25);}
+  .node-teal{background:rgba(0,217,192,0.1);color:#33E5D0;border-color:rgba(0,217,192,0.25);}
+  .node-amber{background:rgba(255,184,0,0.1);color:#FFD055;border-color:rgba(255,184,0,0.25);}
+  .node-pink{background:rgba(255,61,154,0.1);color:#FF72C0;border-color:rgba(255,61,154,0.25);}
+  .node-gray{background:rgba(255,255,255,0.04);color:var(--muted);border-color:var(--border2);}
+
+  .arch-arrow{
+    display:flex;align-items:center;justify-content:center;
+    padding:6px 0;color:var(--muted2);font-size:16px;position:relative;z-index:1;
+  }
+
+  .tech-table{
+    width:100%;border-collapse:collapse;
+    font-size:13px;
+  }
+  .tech-table th{
+    font-family:var(--font-mono);font-size:10px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--muted2);
+    padding:12px 16px;text-align:left;
+    border-bottom:1px solid var(--border);
+  }
+  .tech-table td{
+    padding:14px 16px;border-bottom:1px solid var(--border);
+    color:var(--muted);vertical-align:top;
+  }
+  .tech-table td:first-child{
+    color:var(--text);font-weight:500;
+    font-family:var(--font-display);font-size:14px;
+    white-space:nowrap;
+  }
+  .tech-table tr:hover td{background:var(--card);}
+  .tech-table tr:last-child td{border-bottom:none;}
+  .tech-wrap{
+    background:var(--bg2);border:1px solid var(--border);
+    border-radius:16px;overflow:hidden;
+  }
+
+  .decision{
+    display:flex;gap:16px;
+    padding:20px;border-radius:14px;
+    background:var(--card);border:1px solid var(--border);
+    transition:border-color 0.2s;
+  }
+  .decision:hover{border-color:var(--border2);}
+  .decision-num{
+    font-family:var(--font-display);font-weight:700;font-size:2rem;
+    line-height:1;min-width:36px;
+    background:var(--gtext);-webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .decision-body h3{
+    font-family:var(--font-display);font-weight:600;font-size:15px;
+    margin-bottom:6px;
+  }
+  .decision-body p{color:var(--muted);font-size:13px;line-height:1.75;}
+
+  .metric{
+    display:flex;flex-direction:column;gap:6px;
+    padding:22px;border-radius:14px;
+    background:var(--card);border:1px solid var(--border);
+    transition:all 0.25s;
+  }
+  .metric:hover{border-color:var(--border2);transform:translateY(-2px);}
+  .metric-val{
+    font-family:var(--font-display);font-weight:700;font-size:1.8rem;line-height:1;
+  }
+  .metric-label{color:var(--muted);font-size:12px;font-family:var(--font-mono);}
+  .metric-desc{color:var(--muted);font-size:12px;line-height:1.6;}
+
+  .challenge{
+    padding:22px;border-radius:14px;
+    border-left:3px solid;
+    background:var(--card);
+  }
+  .challenge h3{
+    font-family:var(--font-display);font-weight:600;font-size:14px;
+    margin-bottom:8px;
+  }
+  .challenge p{color:var(--muted);font-size:13px;line-height:1.75;}
+  .challenge .fix{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:var(--font-mono);font-size:11px;
+    padding:3px 10px;border-radius:6px;
+    margin-top:10px;
+  }
+
+  .chip{
+    display:inline-flex;align-items:center;
+    font-family:var(--font-mono);font-size:11px;
+    padding:4px 11px;border-radius:999px;
+    background:var(--card);border:1px solid var(--border2);
+    color:var(--muted);
+  }
+
+  .cta-block{
+    position:relative;z-index:1;
+    max-width:960px;margin:0 auto;
+    padding:60px 24px 80px;
+    text-align:center;
+  }
+  .cta-inner{
+    padding:60px 40px;border-radius:24px;
+    background:var(--bg2);border:1px solid var(--border);
+    position:relative;overflow:hidden;
+  }
+  .cta-inner::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at 50% 0%,rgba(132,94,247,0.1),transparent 60%);
+    pointer-events:none;
+  }
+  .cta-inner h2{
+    font-family:var(--font-display);font-weight:800;
+    font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:12px;
+    position:relative;z-index:1;
+  }
+  .cta-inner p{
+    color:var(--muted);font-size:15px;max-width:480px;
+    margin:0 auto 32px;line-height:1.75;position:relative;z-index:1;
+  }
+  .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--g1);color:#fff;font-weight:600;font-size:14px;
+    padding:14px 28px;border-radius:12px;text-decoration:none;
+    border:none;transition:transform 0.2s,box-shadow 0.2s;
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,92,58,0.35);}
+  .btn-secondary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--card);color:var(--text);font-weight:600;font-size:14px;
+    padding:13px 28px;border-radius:12px;text-decoration:none;
+    border:1px solid var(--border2);transition:all 0.2s;
+  }
+  .btn-secondary:hover{border-color:rgba(132,94,247,0.5);background:rgba(132,94,247,0.07);transform:translateY(-3px);}
+
+  footer{
+    position:relative;z-index:1;
+    border-top:1px solid var(--border);
+    padding:28px 24px;
+    text-align:center;
+    font-family:var(--font-mono);font-size:11px;color:var(--muted2);
+  }
+  footer a{color:var(--acc1);text-decoration:none;}
+  footer a:hover{color:var(--acc2);}
+
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    color:var(--muted);font-size:13px;text-decoration:none;
+    font-family:var(--font-mono);
+    padding:8px 14px;border-radius:8px;border:1px solid var(--border);
+    background:var(--card);transition:all 0.2s;
+  }
+  .back-link:hover{color:var(--acc1);border-color:rgba(255,92,58,0.3);}
+
+  /* Live site banner */
+  .live-banner{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 20px;border-radius:12px;
+    background:rgba(0,217,192,0.06);border:1px solid rgba(0,217,192,0.2);
+    margin-bottom:36px;
+  }
+  .live-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--acc3);
+    animation:pulse 1.5s infinite;flex-shrink:0;
+  }
+  .live-banner span{font-family:var(--font-mono);font-size:12px;color:var(--acc3);}
+  .live-banner a{color:var(--acc3);text-decoration:underline;font-size:12px;font-family:var(--font-mono);}
+</style>
+</head>
+<body>
+
+<div class="grid-lines"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<div class="grid-lines"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://raahuldhiman-dev.github.io" class="nav-logo"><div class="nav-logo-badge">R</div>Rahul Dhiman</a>
+    <div class="nav-links">
+      <a href="https://raahuldhiman-dev.github.io/#projects">Projects</a>
+      <a href="https://gammacom.gammasweep.com/" target="_blank" rel="noopener">Live Site</a>
+      <a href="https://raahuldhiman-dev.github.io/#contact" class="btn-nav">Hire Me &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <a href="https://raahuldhiman-dev.github.io/#projects" class="back-link" style="margin-bottom:28px;display:inline-flex;">&larr; Back to Portfolio</a>
+  <div style="margin-top:16px;"><div class="hero-tag">Case Study &mdash; SaaS Billing &amp; Entitlements</div></div>
+  <h1>Gammacom<br><span class="grad-text">Plans, Limits &amp; Billing Engine</span></h1>
+  <p class="hero-sub">
+    Gammacom is an AI-powered player-support platform for online casinos. I worked on the layer that decides
+    <strong>what each customer is allowed to use and what they pay</strong>: plan limits, <strong>premium feature gating</strong>,
+    <strong>per-seat billing</strong>, <strong>negotiated plans</strong>, <strong>Stripe price creation with a review step</strong>
+    and <strong>automatic plan expiry</strong>. Built during my time at a previous employer.
+  </p>
+  <div class="live-banner">
+    <span class="live-dot"></span>
+    <span>Product site &mdash; <a href="https://gammacom.gammasweep.com/" target="_blank" rel="noopener">gammacom.gammasweep.com &rarr;</a> (the billing console itself is internal)</span>
+  </div>
+  <div class="hero-meta">
+    <span class="meta-chip"><span class="dot" style="background:#FF5C3A;"></span>Ruby on Rails 7.2</span>
+    <span class="meta-chip"><span class="dot" style="background:#845EF7;"></span>Vue 3 / Vite</span>
+    <span class="meta-chip"><span class="dot" style="background:#00D9C0;"></span>Stripe</span>
+    <span class="meta-chip"><span class="dot" style="background:#FFB800;"></span>Sidekiq Cron</span>
+    <span class="meta-chip"><span class="dot" style="background:#FF3D9A;"></span>Chatwoot 4.18 fork</span>
+    <span class="meta-chip" style="color:var(--acc3);">&#9654; Previous Employer &middot; Shipped Oct 2026</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box"><span class="stat-num" style="background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">3</span><span class="stat-label">Feature Releases</span></div>
+    <div class="stat-box"><span class="stat-num" style="background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">~1.5k</span><span class="stat-label">Lines Added</span></div>
+    <div class="stat-box"><span class="stat-num" style="background:var(--g3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">4</span><span class="stat-label">Plan Limit Types</span></div>
+    <div class="stat-box"><span class="stat-num" style="background:var(--g4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2</span><span class="stat-label">Scheduled Billing Jobs</span></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">01 &mdash; The Problem</div>
+  <h2>Selling an AI Support Platform on Plans</h2>
+  <p class="section-desc">Gammacom bills for seats and AI credits, and sells fixed plans next to deals negotiated with individual operators. Every one of those has to be enforced by the product itself, not by a spreadsheet.</p>
+  <div class="grid-3" style="margin-top:8px;">
+    <div class="card">
+      <div class="card-icon" style="background:rgba(255,92,58,0.1);border-color:rgba(255,92,58,0.2);">&#128274;</div>
+      <h3>Limits Had to Be Real</h3>
+      <p>Plans promise agents, inboxes, AI credits and knowledge sources. A limit that only exists on the pricing page is not a limit. It had to hold on every code path that creates those things.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(132,94,247,0.1);border-color:rgba(132,94,247,0.2);">&#129309;</div>
+      <h3>Custom Deals</h3>
+      <p>Larger operators negotiate their own price, seat count and term. These plans must never appear on the public pricing page or to other accounts, and some are free pilots that should end on a date.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:rgba(0,217,192,0.1);border-color:rgba(0,217,192,0.2);">&#128179;</div>
+      <h3>Money Mistakes Are Expensive</h3>
+      <p>Stripe prices cannot be edited once created. A wrong amount saved without review means charging customers the wrong price, so the admin flow needed a confirmation step.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">02 &mdash; Architecture</div>
+  <h2>How the Billing Layer Is Wired</h2>
+  <p class="section-desc">The platform is a fork of the open-source Chatwoot. All billing code lives in a separate <code>custom/</code> layer that hooks into core through prepend modules, so upstream upgrades stay mergeable.</p>
+  <div class="arch-diagram">
+    <div class="arch-layer"><span class="arch-layer-label">Admin</span><div class="arch-layer-nodes">
+      <span class="arch-node node-orange">Super Admin Plans</span><span class="arch-node node-orange">Plan preview dialog</span><span class="arch-node node-orange">Custom plans per account</span></div></div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-layer"><span class="arch-layer-label">Domain</span><div class="arch-layer-nodes">
+      <span class="arch-node node-purple">Plan (limits, features, expiry)</span><span class="arch-node node-purple">Subscription</span><span class="arch-node node-purple">Credits</span><span class="arch-node node-purple">Seat sync</span></div></div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-layer"><span class="arch-layer-label">Enforcement</span><div class="arch-layer-nodes">
+      <span class="arch-node node-teal">Inbox create guard</span><span class="arch-node node-teal">Knowledge source cap</span><span class="arch-node node-teal">Premium feature gate</span><span class="arch-node node-teal">AI credit spend</span></div></div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-layer"><span class="arch-layer-label">Payments</span><div class="arch-layer-nodes">
+      <span class="arch-node node-amber">Stripe catalog sync</span><span class="arch-node node-amber">Checkout / plan change</span><span class="arch-node node-amber">Webhook processor</span></div></div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-layer"><span class="arch-layer-label">Scheduled</span><div class="arch-layer-nodes">
+      <span class="arch-node node-pink">End expired plans (daily)</span><span class="arch-node node-pink">Yearly credit grants (hourly)</span><span class="arch-node node-gray">Sidekiq Cron</span></div></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">03 &mdash; Features</div>
+  <h2>What I Delivered</h2>
+  <p class="section-desc">Three releases over two days in October 2026, merged through reviewed pull requests.</p>
+  <div class="grid-4">
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(255,92,58,0.1);border-color:rgba(255,92,58,0.2);">&#128202;</div>
+      <h3>Plan Limits</h3>
+      <p>Agents, inboxes, AI credits and knowledge sources, set per plan. A missing limit means unlimited.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(132,94,247,0.1);border-color:rgba(132,94,247,0.2);">&#11088;</div>
+      <h3>Premium Features</h3>
+      <p>Each plan lists exactly which premium features it unlocks. Accounts on a plan get those, no more.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(0,217,192,0.1);border-color:rgba(0,217,192,0.2);">&#128186;</div>
+      <h3>Per-Seat Billing</h3>
+      <p>A base price includes N agents. Each extra agent is a second Stripe line item, prorated and kept in sync automatically.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(255,184,0,0.1);border-color:rgba(255,184,0,0.2);">&#129309;</div>
+      <h3>Negotiated Plans</h3>
+      <p>Plans priced for one account, visible only to it, optionally free and optionally ending on a date.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(255,61,154,0.1);border-color:rgba(255,61,154,0.2);">&#128065;</div>
+      <h3>Review Before Save</h3>
+      <p>Saving a plan opens a preview of the account's billing card and lists the Stripe prices that will be created.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(255,92,58,0.1);border-color:rgba(255,92,58,0.2);">&#128260;</div>
+      <h3>Idempotent Stripe Sync</h3>
+      <p>Only prices that are missing get created, so re-running after adding a plan is always safe.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(132,94,247,0.1);border-color:rgba(132,94,247,0.2);">&#9200;</div>
+      <h3>Automatic Expiry</h3>
+      <p>A daily job ends plans past their date: free ones immediately, paid ones at the end of the paid period.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="font-size:18px;background:rgba(0,217,192,0.1);border-color:rgba(0,217,192,0.2);">&#127873;</div>
+      <h3>Yearly Credit Grants</h3>
+      <p>Stripe renews yearly plans once a year, so an hourly job hands out their AI credits every month.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">04 &mdash; Stack</div>
+  <h2>Technology Choices</h2>
+  <p class="section-desc">Chosen to fit the existing product, not to add new moving parts.</p>
+  <div class="tech-wrap">
+    <table class="tech-table">
+      <thead><tr><th>Layer</th><th>Technology</th><th>Why This Choice</th></tr></thead>
+      <tbody>
+        <tr><td>Backend</td><td>Ruby on Rails 7.2, Ruby 3.4</td><td>The product is a Chatwoot fork, so billing is built as Rails models, services and jobs that prepend onto core classes.</td></tr>
+        <tr><td>Admin UI</td><td>Server-rendered ERB + small JS</td><td>The Super Admin console is ERB. The plan preview dialog is plain JavaScript, so no build step was added for an internal tool.</td></tr>
+        <tr><td>Customer UI</td><td>Vue 3 + Vite</td><td>The account Billing page (plan picker, credit packs) lives in the Vue dashboard, tracked as explicit seams against upstream.</td></tr>
+        <tr><td>Payments</td><td>Stripe (Checkout, Subscriptions, Webhooks)</td><td>Real Stripe prices mean invoices, tax and the customer portal all work for custom deals as well as public plans.</td></tr>
+        <tr><td>Background work</td><td>Sidekiq + Sidekiq Cron</td><td>Expiry, credit grants and seat syncing run as scheduled or queued jobs, never inside a web request.</td></tr>
+        <tr><td>Quality</td><td>RSpec, RuboCop, CI</td><td>Billing specs for gateway, webhook processing, revenue report and plan visibility, with lint enforced on every PR.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">05 &mdash; Hard Problems</div>
+  <h2>What Was Actually Difficult</h2>
+  <p class="section-desc">Three engineering problems where the obvious solution would have caused billing or access bugs.</p>
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div class="challenge" style="border-color:var(--acc1);">
+      <h3>&#128274; Enforcing a Limit on Every Path</h3>
+      <p>Inboxes can be created by many channel types, each with its own controller. Checking the limit in controllers would have missed some. The guard sits on the Inbox model's create callback, so every channel is covered by one rule. A downgrade keeps existing inboxes above the new limit and only refuses new ones, so cancelling or changing plan never deletes a customer's data. Limits come from the account's subscription even when it has ended, so cancelling cannot be used to lift them.</p>
+      <span class="fix" style="background:rgba(255,92,58,0.1);color:#FF8A70;border:1px solid rgba(255,92,58,0.2);">&#10003; One model-level guard instead of per-controller checks</span>
+    </div>
+    <div class="challenge" style="border-color:var(--acc2);">
+      <h3>&#128178; Two Stripe Items on One Subscription</h3>
+      <p>Seat billing adds a second line item to each subscription. Code that read "the first item" would break the moment the seat item came first. The sync was designed to select the base item by matching its price against known plan prices, never by position. Seat changes recompute from the database in a background job, so bursts such as importing many agents collapse to the correct final count, and a Stripe error is retried without ever blocking an agent invite.</p>
+      <span class="fix" style="background:rgba(132,94,247,0.1);color:#A98BF7;border:1px solid rgba(132,94,247,0.2);">&#10003; Item selection by price, idempotent job-based sync</span>
+    </div>
+    <div class="challenge" style="border-color:var(--acc3);">
+      <h3>&#9888;&#65039; Immutable Stripe Prices vs. Editable Plans</h3>
+      <p>A Stripe price can never be changed, but an admin can edit a plan's price field at any time. Changing the field after the Stripe price exists would silently keep charging the old amount. The plan preview dialog compares the new values with the saved ones and warns that Stripe keeps the old amount, and recommends creating a new plan. It also lists exactly which prices saving will create, and which mode (test or live) they are created in.</p>
+      <span class="fix" style="background:rgba(0,217,192,0.1);color:#33E5D0;border:1px solid rgba(0,217,192,0.2);">&#10003; Preview and warn before money is involved</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">06 &mdash; Design Decisions</div>
+  <h2>Calls That Shaped the Feature</h2>
+  <div style="display:flex;flex-direction:column;gap:14px;margin-top:24px;">
+    <div class="decision"><div class="decision-num">1</div><div class="decision-body"><h3>Opt-in per plan</h3><p>Seat logic only runs for plans that have seat prices. Every existing plan behaves exactly as before, so the feature could ship without a data migration or behaviour change for current customers.</p></div></div>
+    <div class="decision"><div class="decision-num">2</div><div class="decision-body"><h3>Custom plans are real Stripe plans</h3><p>Negotiated amounts are created as real Stripe prices, so invoices, tax and the customer portal work with no special cases. Visibility is enforced in the controller, not just hidden in the UI.</p></div></div>
+    <div class="decision"><div class="decision-num">3</div><div class="decision-body"><h3>Free plans never touch Stripe</h3><p>A free custom plan is given as a comped subscription. Pilots and partners get full access and an end date without creating anything in Stripe.</p></div></div>
+    <div class="decision"><div class="decision-num">4</div><div class="decision-body"><h3>Expiry fails one at a time</h3><p>The daily expiry job rescues Stripe errors per subscription. One subscription Stripe refuses is logged and retried the next day, instead of blocking everyone else behind it.</p></div></div>
+    <div class="decision"><div class="decision-num">5</div><div class="decision-body"><h3>New files, tracked seams</h3><p>All custom code is in new files, and every edit to an upstream file is listed in a seams manifest to re-check after each upstream merge. This keeps the fork upgradeable.</p></div></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">07 &mdash; Outcomes</div>
+  <h2>What Was Delivered</h2>
+  <p class="section-desc">Figures come from the repository history. I have not claimed revenue or customer numbers.</p>
+  <div class="grid-4">
+    <div class="metric"><span class="metric-val" style="background:var(--g1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">3</span><span class="metric-label">Releases in 2 Days</span><span class="metric-desc">Seat billing, plan limits and expiry, and Stripe price creation, each merged by pull request</span></div>
+    <div class="metric"><span class="metric-val" style="background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">~1.5k</span><span class="metric-label">Lines Added</span><span class="metric-desc">Across about 70 file changes, with specs updated alongside</span></div>
+    <div class="metric"><span class="metric-val" style="background:var(--g3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2</span><span class="metric-label">New Scheduled Jobs</span><span class="metric-desc">Daily plan expiry and hourly yearly-credit grants</span></div>
+    <div class="metric"><span class="metric-val" style="background:var(--g4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">E2E</span><span class="metric-label">Plan Lifecycle</span><span class="metric-desc">Create, preview, price in Stripe, assign, enforce, expire</span></div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<div class="section">
+  <div class="section-label">08 &mdash; Product</div>
+  <h2>The Platform It Powers</h2>
+  <p class="section-desc">The public pricing on the Gammacom site is rendered from the same plan records the Super Admin edits.</p>
+  <div style="border-radius:20px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);">
+    <div style="display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;gap:7px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#FF5F57;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#FFBD2E;"></div>
+        <div style="width:10px;height:10px;border-radius:50%;background:#28C840;"></div>
+      </div>
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted2);flex:1;text-align:center;">gammacom.gammasweep.com</span>
+    </div>
+    <a href="https://gammacom.gammasweep.com/" target="_blank" rel="noopener" style="display:block;">
+      <img src="../assets/projects/gammacom.jpg" alt="Gammacom product site screenshot" style="width:100%;display:block;border:none;" loading="lazy">
+    </a>
+  </div>
+  <div style="text-align:center;margin-top:28px;">
+    <a href="https://gammacom.gammasweep.com/" target="_blank" rel="noopener" class="btn-primary">Visit Product Site &rarr;</a>
+  </div>
+</div>
+
+<div class="cta-block">
+  <div class="cta-inner">
+    <h2>Need billing built<br><span class="grad-text">that holds up?</span></h2>
+    <p>I build subscription, entitlement and payment flows for SaaS products, from Stripe integration to production enforcement. Get in touch.</p>
+    <div class="cta-btns">
+      <a href="https://raahuldhiman-dev.github.io/#contact" class="btn-primary">Get in Touch &rarr;</a>
+      <a href="https://raahuldhiman-dev.github.io/#projects" class="btn-secondary">Other Projects</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built by <a href="https://raahuldhiman-dev.github.io">Rahul Dhiman</a> &middot;
+  <a href="https://raahuldhiman-dev.github.io/#projects">All Projects</a>
+</footer>
+
+</body>
+</html>
