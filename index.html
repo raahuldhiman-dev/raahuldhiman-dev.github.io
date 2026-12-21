@@ -1025,6 +1025,10 @@
     .resume-pop small { display: block; padding: 4px 12px 6px; color: var(--muted); font-size: 12px; }
     .resume-pop a { display: block; padding: 9px 12px; border-radius: 8px; font-size: 13px; color: var(--text); }
     .resume-pop a:hover { background: rgba(132,94,247,0.14); }
+    .resume-pop .rp-row { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 8px; }
+    .resume-pop .rp-row span { flex: 1; font-size: 13px; }
+    .resume-pop .rp-row a { padding: 5px 10px; font-size: 12px; border: 1px solid var(--border2); }
+    .resume-pop .rp-row a:hover { border-color: var(--acc1); }
     .ai-msg-bubble { user-select: text; -webkit-user-select: text; word-break: break-word; }
     .ai-msg-bubble p { margin: 0 0 8px; }
     .ai-msg-bubble > :last-child { margin-bottom: 0; }
@@ -1290,12 +1294,12 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
         <a href="#projects" class="btn-primary">See My Work →</a>
         <a href="#contact" class="btn-secondary">Let's Talk</a>
         <div class="resume-menu">
-          <button type="button" class="btn-secondary" id="resumeBtn" aria-haspopup="true" aria-expanded="false">📄 Download CV ▾</button>
+          <button type="button" class="btn-secondary" id="resumeBtn" aria-haspopup="true" aria-expanded="false">📄 Resume ▾</button>
           <div class="resume-pop" id="resumePop" role="menu">
-            <small>ATS-friendly PDF, pick the role</small>
-            <a role="menuitem" href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" download>Full Stack Developer</a>
-            <a role="menuitem" href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" download>Backend Developer</a>
-            <a role="menuitem" href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" download>AI Engineer</a>
+            <small>ATS-friendly PDF: view or download, pick the role</small>
+            <div class="rp-row"><span>Full Stack Developer</span><a role="menuitem" href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" target="_blank" rel="noopener">View</a><a role="menuitem" href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" download>Download</a></div>
+            <div class="rp-row"><span>Backend Developer</span><a role="menuitem" href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" target="_blank" rel="noopener">View</a><a role="menuitem" href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" download>Download</a></div>
+            <div class="rp-row"><span>AI Engineer</span><a role="menuitem" href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" target="_blank" rel="noopener">View</a><a role="menuitem" href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" download>Download</a></div>
           </div>
         </div>
       </div>
@@ -2055,9 +2059,12 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
         </a>
         <div class="contact-label" style="margin-top:20px;">Resume (ATS-friendly PDF)</div>
         <div class="social-row" style="margin-top:8px;">
-          <a href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" download class="social-btn">Full Stack</a>
-          <a href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" download class="social-btn">Backend</a>
-          <a href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" download class="social-btn">AI Engineer</a>
+          <a href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" target="_blank" rel="noopener" class="social-btn">Full Stack · View</a>
+          <a href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" download class="social-btn">Full Stack · Download</a>
+          <a href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" target="_blank" rel="noopener" class="social-btn">Backend · View</a>
+          <a href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" download class="social-btn">Backend · Download</a>
+          <a href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" target="_blank" rel="noopener" class="social-btn">AI Engineer · View</a>
+          <a href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" download class="social-btn">AI Engineer · Download</a>
         </div>
         <div class="contact-label" style="margin-top:20px;">More from me</div>
         <div class="social-row" style="margin-top:8px;">
@@ -2609,9 +2616,9 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
       'Docker, GitHub Actions CI/CD, Cloudflare'
     ]),
     resume: P(B('Download Rahul\'s resume') + ' (ATS-friendly PDF, pick the role):') + UL([
-      '<a href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" download>Full Stack Developer</a>',
-      '<a href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" download>Backend Developer</a>',
-      '<a href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" download>AI Engineer</a>'
+      'Full Stack Developer: <a href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" target="_blank" rel="noopener">View</a> · <a href="resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf" download>Download</a>',
+      'Backend Developer: <a href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" target="_blank" rel="noopener">View</a> · <a href="resume/Rahul-Dhiman-Resume-Backend-Developer.pdf" download>Download</a>',
+      'AI Engineer: <a href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" target="_blank" rel="noopener">View</a> · <a href="resume/Rahul-Dhiman-Resume-AI-Engineer.pdf" download>Download</a>'
     ]),
     experience: P(B('4+ years') + ' of development experience:') + UL([
       B('Softweaver Technologies') + ' · Software Engineer (Full Stack, AI Integration) · Mar 2025 - Nov 2026',
