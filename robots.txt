@@ -1,10 +1,13 @@
 # Rahul Dhiman portfolio: crawling is welcome, including AI answer engines.
+# Resume PDFs are kept out of search and AI crawlers (share them via the site menu or direct link).
 # Previous-employer project pages and images are kept out of AI crawlers here and out of search via noindex.
 User-agent: *
 Allow: /
+Disallow: /resume/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -16,6 +19,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -27,6 +31,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -38,6 +43,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -49,6 +55,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -60,6 +67,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -71,6 +79,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -82,6 +91,7 @@ Disallow: /assets/projects/nd-global.jpg
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /resume/
 Disallow: /case-studies/gammacom-billing-engine.html
 Disallow: /case-studies/gammashield-chargeback-defense.html
 Disallow: /case-studies/lake-las-vegas-water-sports.html
@@ -92,6 +102,7 @@ Disallow: /assets/projects/lake-las-vegas-water-sports.jpg
 Disallow: /assets/projects/nd-global.jpg
 
 User-agent: Googlebot-Image
+Disallow: /resume/
 Disallow: /assets/projects/gammacom.jpg
 Disallow: /assets/projects/gammashield.jpg
 Disallow: /assets/projects/lake-las-vegas-water-sports.jpg

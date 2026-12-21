@@ -24,11 +24,6 @@ Target roles: Full Stack Developer, Backend Developer, AI Integration Engineer.
 - [Sentiment Analysis (Gemini + Groq)](https://raahuldhiman-dev.github.io/case-studies/sentiment-analysis.html)
 - [Stock Price Predictor (LSTM)](https://raahuldhiman-dev.github.io/case-studies/stock-price-predictor.html)
 
-## Resumes (ATS-friendly PDF)
-- [Full Stack Developer](https://raahuldhiman-dev.github.io/resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf)
-- [Backend Developer](https://raahuldhiman-dev.github.io/resume/Rahul-Dhiman-Resume-Backend-Developer.pdf)
-- [AI Engineer](https://raahuldhiman-dev.github.io/resume/Rahul-Dhiman-Resume-AI-Engineer.pdf)
-
 ## Industries served
 Healthcare and medical imaging (Medviso), eCommerce and retail, art auctions, fintech and trading, HR and career tech, AI-integrated SaaS and billing platforms, marketing agencies, booking and scheduling, real-time messaging.
 
