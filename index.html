@@ -1283,7 +1283,7 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
       <h1 class="name"><span class="name-grad">Rahul Dhiman</span><span class="sr-only"> - Full-Stack &amp; Backend Engineer, AI Integration (Laravel, Node.js, Python, React, LLM integration)</span></h1>
       <div class="hero-role" id="typewriter"><span class="tc">|</span></div>
       <p class="hero-desc">
-        <strong>Full-Stack & Backend Engineer</strong> who integrates AI into production systems. 4+ years shipping Laravel, Node.js and Python backends and React front ends, with LLM, RAG and assistant features built into real products.
+        <strong>Full-Stack & Backend Engineer</strong> who integrates AI into production systems. <span data-years="2022-02">4+</span> years shipping Laravel, Node.js and Python backends and React front ends, with LLM, RAG and assistant features built into real products.
         <span class="hero-roles">Open to roles: Full Stack Developer · Backend Developer · AI Integration Engineer</span>
       </p>
       <div class="hero-btns">
@@ -1303,7 +1303,7 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
         <div class="stat-item">
           <div class="stat-icon" style="background:rgba(255,92,58,0.1);">⚡</div>
           <div>
-            <div class="stat-num" data-target="4" data-plus="1">4+</div>
+            <div class="stat-num" data-target="4" data-plus="1" data-since="2022-02">4+</div>
             <div class="stat-label">Years Exp</div>
           </div>
         </div>
@@ -2149,7 +2149,7 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
     <div class="footer-links">
       <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#industries">Industries</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </div>
-    <div class="footer-copy">© 2026 · Built with ☕ in Mohali<br><span style="opacity:.7">Rahul Dhiman, also written Raahul Dhiman, Rahul Singh Dhiman</span></div>
+    <div class="footer-copy">© <span id="copyYear">2026</span> · Built with ☕ in Mohali<br><span style="opacity:.7">Rahul Dhiman, also written Raahul Dhiman, Rahul Singh Dhiman</span></div>
   </div>
 </footer>
 
@@ -2876,6 +2876,10 @@ html[data-season="autumn"]{--acc1:#FF7A2F;--acc2:#C9732B;--acc3:#E8B84A;--acc4:#
   var cur=N[q]?q:auto;
   document.documentElement.setAttribute('data-season',cur);
   document.addEventListener('DOMContentLoaded',function(){
+    var now=new Date(),cy=document.getElementById('copyYear');if(cy)cy.textContent=now.getFullYear();
+    function yrs(s){var p=s.split('-'),y=now.getFullYear()-p[0];if(now.getMonth()+1<+p[1])y--;return Math.max(y,1);}
+    document.querySelectorAll('[data-since]').forEach(function(e){var n=yrs(e.dataset.since);e.dataset.target=n;e.textContent=n+'+';});
+    document.querySelectorAll('[data-years]').forEach(function(e){e.textContent=yrs(e.dataset.years)+'+';});
     var f=document.querySelector('.footer-copy');if(!f)return;
     var b=document.createElement('span');b.className='season-chip';
     b.innerHTML='<span class="dot"></span>'+N[cur]+' '+new Date().getFullYear()+' <span id="seasonUpd"></span>';
