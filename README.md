@@ -24,7 +24,7 @@
 
 I'm a **Full-Stack Developer and Backend Engineer** based in Mohali, India — founder of [DhimanSoft](https://www.dhimansoft.com), an IT consultancy delivering web apps, backend systems, AI integrations, and digital products.
 
-**5+ years** shipping production-grade code across PHP, Python, and JavaScript ecosystems. Currently pursuing **MCA in AI & Machine Learning** from Amity University Online while building AI-integrated SaaS platforms and algorithmic trading systems.
+**4+ years** shipping production-grade code across PHP, Python, and JavaScript ecosystems. Currently pursuing **MCA in AI & Machine Learning** from Amity University Online while building AI-integrated SaaS platforms and algorithmic trading systems.
 
 ```python
 rahul = {
