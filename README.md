@@ -9,7 +9,7 @@
 ╚═╝  ╚═╝╚═════╝     ╚═════╝ ╚══════╝  ╚═══╝  
 ```
 
-### Full-Stack Developer · AI Engineer · FinTech Builder
+### Full-Stack Developer · Backend Engineer · FinTech Builder
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-raahuldhiman-dev.github.io-C8FF00?style=for-the-badge&logoColor=black)](https://raahuldhiman-dev.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-rahuldhimanofficial-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rahuldhimanofficial)
@@ -22,18 +22,18 @@
 
 ## `$ whoami`
 
-I'm a **Full-Stack Developer and AI Engineer** based in Mohali, India — founder of [DhimanSoft](https://www.dhimansoft.com), an IT consultancy delivering web apps, AI solutions, and digital products.
+I'm a **Full-Stack Developer and Backend Engineer** based in Mohali, India — founder of [DhimanSoft](https://www.dhimansoft.com), an IT consultancy delivering web apps, backend systems, and digital products.
 
-**5+ years** shipping production-grade code across PHP, Python, and JavaScript ecosystems. Currently pursuing **MCA in AI & Machine Learning** from Amity University Online while building AI-powered SaaS tools and algorithmic trading systems.
+**5+ years** shipping production-grade code across PHP, Python, and JavaScript ecosystems. Currently pursuing an **MCA** from Amity University Online while building SaaS platforms and algorithmic trading systems.
 
 ```python
 rahul = {
     "location":   "Mohali, Punjab, India 📍",
     "company":    "DhimanSoft (Founder)",
-    "focus":      ["AI/ML Systems", "Full-Stack Web", "Algo Trading", "Automation"],
-    "currently":  ["AI SaaS platforms", "Trading bot (DTradeX)", "Personal AI Assistant"],
-    "open_to":    ["Full-time roles", "Freelance", "AI consulting"],
-    "education":  "MCA – AI & ML, Amity University Online",
+    "focus":      ["Backend Systems", "Full-Stack Web", "Algo Trading", "Integrations"],
+    "currently":  ["SaaS & billing platforms", "Trading platform (D-TradeX)", "API integrations"],
+    "open_to":    ["Full-time roles", "Freelance", "Backend consulting"],
+    "education":  "MCA, Amity University Online",
 }
 ```
 
@@ -56,13 +56,6 @@ rahul = {
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)
 
-**AI / ML**
-
-![OpenAI](https://img.shields.io/badge/GPT--4_API-412991?style=for-the-badge&logo=openai&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
-
 **Databases & DevOps**
 
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
@@ -79,9 +72,8 @@ rahul = {
 | Project | Description | Stack | Status |
 |---|---|---|---|
 | 🤖 **[DTradeX](https://github.com/raahuldhiman-dev)** | SEBI-compliant algo trading bot — Zerodha Kite API, real-time signals, risk management | Python · FastAPI · Redis · React | 🟡 In Progress |
-| ✍️ **[AI Content Generator](https://github.com/raahuldhiman-dev)** | Laravel microservice for GPT-4 powered SEO & marketing content with queue processing | Laravel · GPT-4 · MySQL · Redis | 🟢 Live |
+| ✍️ **[AI Content Generator](https://github.com/raahuldhiman-dev)** | Laravel microservice for queue-based SEO & marketing content processing | Laravel · MySQL · Redis | 🟢 Live |
 | 📅 **[Appointment Booking System](https://github.com/raahuldhiman-dev)** | Full-stack booking platform with Zoom integration, payments & calendar sync | Laravel · Zoom API · Vue.js · Stripe | 🟢 Live |
-| 🎙️ **[Personal AI Assistant](https://github.com/raahuldhiman-dev)** | Voice-enabled Python assistant with GPT-4, speech recognition & conversational memory | Python · GPT-4 · SpeechRecognition | 🟡 In Progress |
 
 ---
 
@@ -103,7 +95,7 @@ rahul = {
 
 ## `$ cat ./contact.txt`
 
-> **Available for**: Full-time roles · Freelance projects · AI consulting  
+> **Available for**: Full-time roles · Freelance projects · Backend consulting  
 > **Location**: Mohali, India — works globally  
 > **Response time**: Within 24 hours
 
