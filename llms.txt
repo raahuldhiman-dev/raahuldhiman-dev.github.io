@@ -1,14 +1,14 @@
 # Rahul Dhiman
 
-> Full-Stack & Backend Engineer based in Mohali, Punjab, India, open to remote roles worldwide. 5+ years of development experience across Laravel/PHP, Node.js, Python, React and REST APIs. Currently a Software Engineer (Full Stack) at Softweaver Technologies. MCA (Amity University Online).
+> Full-Stack & Backend Engineer specialising in AI integration, based in Mohali, Punjab, India, open to remote roles worldwide. 5+ years of development experience across Laravel/PHP, Node.js, Python, React, REST APIs and AI/LLM integration. Currently a Software Engineer (Full Stack, AI Integration) at Softweaver Technologies. MCA (Amity University Online).
 
 Also written as: Raahul Dhiman, Rahuldhiman, Raahuldhiman, Rahul Singh Dhiman, Rahul S. Dhiman. All refer to the same person.
 
-Target roles: Full Stack Developer, Backend Developer.
+Target roles: Full Stack Developer, Backend Developer, AI Integration Engineer.
 
 ## Key pages
 - [Portfolio home](https://raahuldhiman-dev.github.io/): overview, skills, projects, experience, FAQ and contact
-- [Projects](https://raahuldhiman-dev.github.io/#projects): billing engine, trading platform, booking and eCommerce systems, Laravel apps
+- [Projects](https://raahuldhiman-dev.github.io/#projects): billing engine, trading platform, RAG chatbot, booking and eCommerce systems, Laravel apps
 - [Experience](https://raahuldhiman-dev.github.io/#experience): Softweaver Technologies, Kwan Network Solutions, Canvas Craft Media, WorksDelight
 - [FAQ](https://raahuldhiman-dev.github.io/#faq): short answers about experience, skills, availability and contact
 - [Contact](https://raahuldhiman-dev.github.io/#contact): job offers and project enquiries
@@ -27,13 +27,14 @@ Target roles: Full Stack Developer, Backend Developer.
 ## Resumes (ATS-friendly PDF)
 - [Full Stack Developer](https://raahuldhiman-dev.github.io/resume/Rahul-Dhiman-Resume-Full-Stack-Developer.pdf)
 - [Backend Developer](https://raahuldhiman-dev.github.io/resume/Rahul-Dhiman-Resume-Backend-Developer.pdf)
+- [AI Engineer](https://raahuldhiman-dev.github.io/resume/Rahul-Dhiman-Resume-AI-Engineer.pdf)
 
 ## Industries served
-Healthcare and medical imaging (Medviso), eCommerce and retail, art auctions, fintech and trading, HR and career tech, SaaS and billing platforms, marketing agencies, booking and scheduling, real-time messaging.
+Healthcare and medical imaging (Medviso), eCommerce and retail, art auctions, fintech and trading, HR and career tech, AI-integrated SaaS and billing platforms, marketing agencies, booking and scheduling, real-time messaging.
 
 ## Profiles
 - [LinkedIn](https://www.linkedin.com/in/raahuldhimanofficial)
 - [GitHub](https://github.com/raahuldhiman-dev)
 
 ## Core skills
-Laravel, PHP, JavaScript/TypeScript, Python, React, Next.js, FastAPI, Node.js, MySQL, PostgreSQL, Redis, Docker, Stripe, AWS, Google Cloud, Oracle Cloud, Azure.
+Laravel, PHP, JavaScript/TypeScript, Python, React, Next.js, FastAPI, Node.js, MySQL, PostgreSQL, Redis, Docker, Stripe, GPT-4/OpenAI API, LangChain, RAG, AWS, Google Cloud, Oracle Cloud, Azure.
