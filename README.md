@@ -14,7 +14,6 @@
 [![Portfolio](https://img.shields.io/badge/Portfolio-raahuldhiman-dev.github.io-C8FF00?style=for-the-badge&logoColor=black)](https://raahuldhiman-dev.github.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-rahuldhimanofficial-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rahuldhimanofficial)
 [![Email](https://img.shields.io/badge/Email-torahul12091@gmail.com-FF2D9E?style=for-the-badge&logo=gmail&logoColor=white)](mailto:torahul12091@gmail.com)
-[![DhimanSoft](https://img.shields.io/badge/Company-DhimanSoft-00E5FF?style=for-the-badge&logoColor=black)](https://www.dhimansoft.com)
 
 </div>
 
@@ -22,17 +21,16 @@
 
 ## `$ whoami`
 
-I'm a **Full-Stack Developer and Backend Engineer** based in Mohali, India — founder of [DhimanSoft](https://www.dhimansoft.com), an IT consultancy delivering web apps, backend systems, AI integrations, and digital products.
+I'm a **Full-Stack Developer and Backend Engineer** based in Mohali, India.
 
 **4+ years** shipping production-grade code across PHP, Python, and JavaScript ecosystems. Holds an **MCA in AI & Machine Learning** (Amity University Online, 2026) and builds AI-integrated SaaS platforms and algorithmic trading systems.
 
 ```python
 rahul = {
     "location":   "Mohali, Punjab, India 📍",
-    "company":    "DhimanSoft (Founder)",
     "focus":      ["Backend Systems", "Full-Stack Web", "AI Integration", "Algo Trading"],
     "currently":  ["AI-integrated SaaS platforms", "Trading platform (D-TradeX)", "Personal AI Assistant"],
-    "open_to":    ["Full-time roles", "Freelance", "Backend & AI integration consulting"],
+    "open_to":    ["Full-time roles", "Remote"],
     "education":  "MCA – AI & ML, Amity University Online",
 }
 ```
@@ -103,13 +101,13 @@ rahul = {
 
 ## `$ cat ./contact.txt`
 
-> **Available for**: Full-time roles · Freelance projects · Backend & AI integration consulting  
+> **Available for**: Full-time roles  
 > **Location**: Mohali, India — works globally  
 > **Response time**: Within 24 hours
 
 <div align="center">
 
-**[→ View Full Portfolio](https://raahuldhiman-dev.github.io)** &nbsp;·&nbsp; **[→ Email Me](mailto:torahul12091@gmail.com)** &nbsp;·&nbsp; **[→ DhimanSoft](https://www.dhimansoft.com)**
+**[→ View Full Portfolio](https://raahuldhiman-dev.github.io)** &nbsp;·&nbsp; **[→ Email Me](mailto:torahul12091@gmail.com)**
 
 ---
 
