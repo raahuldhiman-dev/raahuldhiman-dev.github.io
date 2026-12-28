@@ -17,6 +17,7 @@ Target roles: Full Stack Developer, Backend Developer, AI Integration Engineer.
 - [AWS Face Recognition System](https://raahuldhiman-dev.github.io/case-studies/aws-face-recognition.html)
 - [BLK Art Auction](https://raahuldhiman-dev.github.io/case-studies/blk-art-auction.html)
 - [D-TradeX](https://raahuldhiman-dev.github.io/case-studies/dtradex.html)
+- [Mirro](https://raahuldhiman-dev.github.io/case-studies/mirro.html)
 - [Google Docs Mirror](https://raahuldhiman-dev.github.io/case-studies/google-docs-mirror.html)
 - [Laravel Chat App](https://raahuldhiman-dev.github.io/case-studies/laravel-chat-app.html)
 - [Polite Resume](https://raahuldhiman-dev.github.io/case-studies/polite-resume.html)
@@ -30,6 +31,7 @@ Healthcare and medical imaging (Medviso), eCommerce and retail, art auctions, fi
 ## Profiles
 - [LinkedIn](https://www.linkedin.com/in/raahuldhimanofficial)
 - [GitHub](https://github.com/raahuldhiman-dev)
+- [Instagram](https://www.instagram.com/raahuldhiman_dev)
 
 ## Core skills
 Laravel, PHP, JavaScript/TypeScript, Python, React, Next.js, FastAPI, Node.js, MySQL, PostgreSQL, Redis, Docker, Stripe, GPT-4/OpenAI API, LangChain, RAG, AWS, Google Cloud, Oracle Cloud, Azure.

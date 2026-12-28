@@ -12,7 +12,7 @@
 ### Full-Stack Developer · Backend Engineer · AI Integration · FinTech Builder
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-raahuldhiman-dev.github.io-C8FF00?style=for-the-badge&logoColor=black)](https://raahuldhiman-dev.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-rahuldhimanofficial-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rahuldhimanofficial)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-raahuldhimanofficial-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/raahuldhimanofficial)
 [![Email](https://img.shields.io/badge/Email-torahul12091@gmail.com-FF2D9E?style=for-the-badge&logo=gmail&logoColor=white)](mailto:torahul12091@gmail.com)
 
 </div>
